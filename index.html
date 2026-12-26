@@ -1,44 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vaani Saathi</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaani Saathi — Voice-First Scholarship Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<main>
-  <h1>Vaani Saathi <span lang="hi">वाणी साथी</span></h1>
-  <p class="warn">Demo with sample data. These are not real scholarships.</p>
 
-  <label for="lang">Language / भाषा</label>
-  <select id="lang">
-    <option value="en-IN">English</option>
-    <option value="hi-IN">हिन्दी</option>
-  </select>
-
-  <form id="form">
-    <label for="q">Your question / आपका सवाल</label>
-    <input id="q" autocomplete="off" placeholder="I am a girl in college, which scholarship?">
-    <div class="row">
-      <button type="button" id="mic">🎤 Speak</button>
-      <button type="submit">Get checklist</button>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🎙️</div>
+      <div class="brand-text">
+        <h1>Vaani Saathi</h1>
+        <span class="tagline">Scholarship Voice Guide</span>
+      </div>
     </div>
-  </form>
-  <p class="note">Voice input may send audio to your browser's speech service. Do not say Aadhaar or bank details.</p>
-  <p id="status" role="status"></p>
-
-  <section id="result" hidden>
-    <h2 id="name"></h2>
-    <p id="who"></p>
-    <ul id="list"></ul>
-    <div class="row">
-      <button type="button" id="read">🔊 Read aloud</button>
-      <button type="button" id="stop">Stop</button>
+    <div class="topbar-actions">
+      <select id="lang-select" class="lang-select" aria-label="Select language">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="bn-IN">বাংলা (Bengali)</option>
+      </select>
+      <button type="button" id="open-drawer-btn" class="saved-toggle-btn">
+        Saved Checklists <span id="saved-count" class="count-pill">0</span>
+      </button>
     </div>
-  </section>
-</main>
-<script src="data.js"></script>
-<script src="app.js"></script>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="kicker">Voice-First Scholarship Companion</span>
+          <h2>Speak Your Question.<br>Get Your Application Checklist.</h2>
+          <p class="subtitle">
+            Ask in English, Hindi, or Bengali about West Bengal State or All-India scholarships to generate an instant document &amp; process checklist.
+          </p>
+
+          <div class="mic-section">
+            <div class="mic-control-row">
+              <button type="button" id="mic-btn" class="mic-btn" aria-label="Tap to speak">🎙️</button>
+              <div class="mic-indicator-box">
+                <div id="equalizer" class="equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="mic-status" class="mic-status">Tap the microphone to speak your question</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <textarea id="query-input" class="query-input" rows="2" placeholder="e.g., What documents do I need for SVMCM Bikash Bhavan scholarship in West Bengal?"></textarea>
+            <button type="button" id="submit-btn" class="generate-btn">Build Checklist</button>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <!-- Reference generated image archive_07d8fe_1.jpg -->
+          <img
+            id="hero-img"
+            src="images/hero-student.jpg"
+            alt="Indian college student using voice guidance on campus"
+            onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'"
+          />
+          <div class="hero-photo-badge">Verified Schemes Across India &amp; WB</div>
+        </div>
+      </div>
+
+      <!-- Quick Action Sample Chips -->
+      <div class="chips-container">
+        <span class="chips-title">Popular Queries:</span>
+        <div class="sample-chips" aria-label="Sample queries">
+          <button type="button" class="chip" data-query="Documents and steps for SVMCM Bikash Bhavan scholarship in West Bengal">WB: SVMCM (Bikash Bhavan)</button>
+          <button type="button" class="chip" data-query="How to apply for OASIS SC ST OBC scholarship West Bengal">WB: OASIS (SC/ST/OBC)</button>
+          <button type="button" class="chip" data-query="Aikyashree minority scholarship West Bengal checklist">WB: Aikyashree Minority</button>
+          <button type="button" class="chip" data-query="Kanyashree Prakalpa K1 K2 K3 eligibility and documents">WB: Kanyashree</button>
+          <button type="button" class="chip" data-query="Nabanna Chief Minister Relief Fund scholarship West Bengal">WB: Nabanna CMRF</button>
+          <button type="button" class="chip" data-query="NSP Central Sector Scheme CSSS college scholarship checklist">India: NSP Central Sector</button>
+          <button type="button" class="chip" data-query="PM YASASVI Top Class scholarship OBC EBC DNT checklist">India: PM YASASVI</button>
+          <button type="button" class="chip" data-query="AICTE Pragati and Saksham scholarship checklist">India: AICTE Pragati / Saksham</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Region Filter & Scheme Browser -->
+    <section class="scheme-browser" aria-label="Browse Scholarships by Region">
+      <div class="browser-header">
+        <div>
+          <h3>Browse Verified Scholarships</h3>
+          <p class="browser-sub">Explore criteria and documentation for 10 major scholarship schemes</p>
+        </div>
+        <select id="region-filter" aria-label="Filter scholarships by region">
+          <option value="all">All Regions (10 Schemes)</option>
+          <option value="West Bengal">West Bengal State (6 Schemes)</option>
+          <option value="All India (Central)">All India / Central NSP (4 Schemes)</option>
+        </select>
+      </div>
+      <div id="scheme-cards" class="scheme-cards-grid"></div>
+    </section>
+
+    <!-- Interactive Checklist Output -->
+    <section id="result-section" class="result-section hidden" aria-live="polite">
+      <!-- Reference generated images m-GkThf_EHGtCeFk.jpg and my_file_9b014c_extra.jpg -->
+      <img id="result-banner" class="result-banner" src="images/wb-campus.jpg" alt="Scholarship region campus banner" />
+      
+      <div class="result-header">
+        <div class="title-area">
+          <span id="scholarship-badge" class="region-pill"></span>
+          <h2 id="scholarship-title"></h2>
+          <span id="portal-link" class="portal-link"></span>
+        </div>
+        <button type="button" id="speak-btn" class="speak-btn">🔊 Listen to Summary</button>
+      </div>
+
+      <p id="summary-text" class="summary-text"></p>
+
+      <!-- Readiness Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Application Readiness</span>
+          <span id="progress-label">0% (0/0 completed)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Required Documents -->
+      <div class="checklist-group">
+        <h3>📄 1. Required Documents</h3>
+        <ul id="docs-list" class="checklist"></ul>
+      </div>
+
+      <!-- Application Steps -->
+      <div class="checklist-group">
+        <h3>🚀 2. Step-by-Step Application Process</h3>
+        <ul id="steps-list" class="checklist"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Checklists Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="saved-drawer" class="drawer hidden" aria-label="Saved Checklists">
+    <div class="drawer-header">
+      <h3>Saved Checklists</h3>
+      <button type="button" id="close-drawer-btn" class="close-drawer-btn" aria-label="Close drawer">✕</button>
+    </div>
+    <div id="saved-list" class="saved-list"></div>
+  </aside>
+
+  <script src="app.js"></script>
 </body>
 </html>
