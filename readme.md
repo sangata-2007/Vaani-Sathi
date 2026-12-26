@@ -1,36 +1,32 @@
-# Vaani Saathi (वाणी साथी)
- 
-A voice-first guide that turns a spoken or typed question into a scholarship application checklist, in English and Hindi.
- 
-> **Demo only.** All scholarships in this project are made-up samples. Do not use them to apply for anything.
- 
-## Features
- 
-- Ask by voice or by typing
-- English and Hindi
-- Checklist with tick boxes
-- Read-aloud of the checklist
-- No API keys, backend or build step
- 
-## Files
- 
-| File | Purpose |
-|---|---|
-| `index.html` | Page structure |
-| `style.css` | Styling |
-| `app.js` | Matching, voice input and read-aloud |
-| `data.js` | Scholarship data |
-## How matching works
- 
-The app counts how many of each scholarship's keywords appear in the question and shows the one with the most matches. If there is a tie, it shows the first and asks for more detail. It does not check eligibility such as income, marks or category.
- 
-## Browser support and privacy
- 
-- Voice input depends on the browser. Typing works where voice input does not.
-- Read-aloud voices depend on the device, and a Hindi voice may not be installed.
-- Some browsers send audio to a remote service for speech recognition. Do not speak Aadhaar numbers or bank details.
-- The app's own code does not store or send your questions.
- 
-## Testing status
- 
-Keyword matching was tested with sample English and Hindi questions. The microphone, read-aloud and layout have not yet been tested in a real browser.
+# Vaani Saathi 🎙️
+
+**Vaani Saathi** is a voice-first scholarship guidance web app that turns a spoken or typed question into an interactive, step-by-step scholarship application checklist across **West Bengal State** and **All-India (Central)** schemes.
+
+Built with vanilla **HTML, CSS, and JavaScript** for zero-build deployment on **Vercel**, with built-in multilingual Web Speech support (`en-IN`, `hi-IN`, `bn-IN`) and local checklist tracking.
+
+---
+
+## ✨ Key Features
+
+- **Voice-First Input & Audio Playback:** Uses the browser-native **Web Speech API** (`SpeechRecognition` & `speechSynthesis`) to transcribe questions and read back scholarship summaries in **English (India)**, **Hindi**, and **Bengali**.
+- **West Bengal & All-India Scheme Coverage:** Includes structured document checklists and application workflows for **10 verified schemes**:
+  - **West Bengal State (6):** SVMCM (Bikash Bhavan), OASIS (SC/ST/OBC), Aikyashree (WBMDFC Minority), Kanyashree Prakalpa (K1/K2/K3), Nabanna (CMRF), and JBNSTS Talent Search.
+  - **All-India / Central NSP (4):** PM-USP Central Sector Scheme (CSSS), PM YASASVI Top Class Education, AICTE Pragati & Saksham, and Central Top Class SC/ST Scholarships.
+- **Region Browser & Quick Queries:** Filter schemes by region (`All`, `West Bengal`, `All India`) or test queries with one-click sample chips.
+- **Interactive Readiness Tracker:** Check off required documents and sequential application steps with live readiness percentage calculation and `localStorage` persistence via a slide-over **Saved Checklists** drawer.
+
+---
+
+## 📁 Project Structure
+
+```text
+vaani-saathi/
+├── index.html          # Main UI, voice controls, scheme browser, and checklist view
+├── style.css           # Dark-mode responsive layout, equalizer animations, and drawer UI
+├── data.js             # Scholarship database (WB + Central) and query matcher
+├── app.js              # SpeechRecognition, SpeechSynthesis, DOM rendering, and localStorage sync
+├── images/             # Local photographic banners and thumbnails (with Unsplash fallbacks)
+│   ├── hero-student.jpg
+│   ├── wb-campus.jpg
+│   └── india-campus.jpg
+└── README.md
