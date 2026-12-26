@@ -1,272 +1,283 @@
 // ================= SCHOLARSHIP DATABASE (WEST BENGAL + ALL INDIA) =================
+// Note: Verify live cutoffs, income caps, and portal URLs against official notices
+// before production launch (static reference data for frontend checklist UX).
+
 const SCHOLARSHIP_DB = {
-  // --- WEST BENGAL STATE SCHEMES ---
   svmcm: {
     id: "svmcm",
+    schemeType: "state",
     region: "West Bengal",
     portal: "svmcm.wbhed.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "Swami Vivekananda Merit-cum-Means (SVMCM / Bikash Bhavan)",
     summary:
-      "For West Bengal domicile students with at least 60% marks in Class 12 or Graduation (53% for PG General, 55% for PG Engineering) and family income up to ₹2.50 lakh/year. Provides ₹12,000 to ₹60,000 annually via DBT.",
+      "Merit-cum-means scholarship for West Bengal domicile students meeting the notified marks and family income thresholds, disbursed via DBT. Confirm exact current cutoffs and renewal rules on the official portal.",
     documents: [
       { label: "Madhyamik (Class 10) Admit Card or Birth Certificate", hint: "Proof of age and date of birth" },
-      { label: "Mark sheets of Madhyamik, HS (10+2), and last qualifying exam", hint: "Both sides scanned clearly in PDF" },
-      { label: "Annual Family Income Certificate (up to ₹2.50 Lakh)", hint: "Issued by BDO, SDO, Joint BDO, or Municipality Executive Officer" },
+      { label: "Mark sheets of Madhyamik, HS (10+2), and last qualifying exam", hint: "Clear scan of all pages in PDF" },
+      { label: "Annual Family Income Certificate", hint: "Issued by competent authority (BDO / SDO / Executive Officer as notified)" },
       { label: "Domicile Certificate (Aadhaar / Voter ID / Ration Card)", hint: "Proof of permanent residence in West Bengal" },
       { label: "Current Institution Admission Receipt", hint: "Showing current academic year enrollment" },
-      { label: "Active Bank Passbook Front Page", hint: "Must be in student's name with IFSC and Aadhaar seeding" }
+      { label: "Active Bank Passbook Front Page", hint: "Student account with IFSC and Aadhaar seeding" }
     ],
     steps: [
-      "Visit svmcm.wbhed.gov.in and complete Fresh Registration under the appropriate Directorate (DHE, DTE, DME, or WBCHSE).",
-      "Note your generated 15-character Applicant ID and log in to fill personal, academic, and bank details.",
-      "Upload all scanned PDF documents within the prescribed file size limits (typically under 400 KB).",
+      "Open svmcm.wbhed.gov.in and complete Fresh Registration under the matching Directorate.",
+      "Save your generated Applicant ID and fill in personal, academic, and bank details.",
+      "Upload scanned PDF documents within the portal's size and format limits.",
       "Submit the application and download the confirmation slip.",
-      "Submit the printed form and self-attested copies to your college/institute nodal officer for HOI verification."
+      "Submit the printed form and copies to your institute for HOI verification."
     ]
   },
 
   oasis: {
     id: "oasis",
+    schemeType: "state",
     region: "West Bengal",
     portal: "oasis.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "OASIS Post-Matric Scholarship (WB SC, ST & OBC)",
     summary:
-      "For West Bengal domicile SC, ST, and OBC students studying in Class 9 to PhD (inside or outside WB) with annual family income up to ₹2.50 lakh. Covers tuition and maintenance allowances.",
+      "Post-matric support for West Bengal domicile SC, ST, and OBC students subject to state income and verification rules. Confirm current portal routing and fee-reimbursement terms before applying.",
     documents: [
       { label: "Digital Caste Certificate (SC / ST / OBC)", hint: "Issued by competent authority in West Bengal" },
-      { label: "Annual Family Income Certificate (up to ₹2.50 Lakh)", hint: "From BDO / SDO / Municipal authority" },
-      { label: "Aadhaar Card & Aadhaar-Seeded Bank Passbook", hint: "NPCI mapper must be active for DBT" },
-      { label: "Last Qualifying Exam Mark Sheet & Fee Receipt", hint: "Attested copy for institute verification" },
-      { label: "Domicile / Residential Proof", hint: "West Bengal permanent address proof" }
+      { label: "Annual Family Income Certificate", hint: "Issued by BDO / SDO / Municipal authority as notified" },
+      { label: "Aadhaar Card & Aadhaar-Seeded Bank Passbook", hint: "Active DBT / NPCI mapping" },
+      { label: "Last Qualifying Exam Mark Sheet & Fee Receipt", hint: "Copy for institute verification" },
+      { label: "Domicile / Residential Proof", hint: "West Bengal address proof" }
     ],
     steps: [
-      "Go to oasis.gov.in and click 'Student's Registration', selecting the district where your current institution is located.",
-      "Verify your Caste Certificate number and Aadhaar details online to generate your User ID.",
-      "Log in, complete bank and academic details, and lock the online application.",
-      "Print the computer-generated application form and submit it with photocopies of all documents to your school/college within 15 days."
+      "Open oasis.gov.in and start Student Registration for your institution's district.",
+      "Verify certificate and Aadhaar details to obtain login credentials.",
+      "Complete academic and bank details, then lock the application.",
+      "Submit the printout and supporting copies to your institution within the stated window."
     ]
   },
 
   aikyashree: {
     id: "aikyashree",
+    schemeType: "state",
     region: "West Bengal",
     portal: "nspwb.wbmdfc.org",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "Aikyashree Scholarship (WBMDFC — WB Minority Students)",
     summary:
-      "Managed by WBMDFC for West Bengal domicile Muslim, Christian, Sikh, Buddhist, Jain, and Parsi students (Pre-Matric, Post-Matric, MCM, and Minority SVMCM) with at least 50% marks (60% for Minority SVMCM) and income up to ₹2–₹2.5 lakh.",
+      "State minority scholarship schemes managed by WBMDFC for eligible West Bengal domicile students. Verify exact sub-scheme eligibility and income caps on the portal.",
     documents: [
-      { label: "Community / Minority Declaration & WB Domicile Proof", hint: "Self-declaration on portal + Aadhaar/Ration Card" },
-      { label: "Previous Year Exam Mark Sheet", hint: "Minimum 50% marks (60% for Minority SVMCM)" },
-      { label: "Annual Family Income Certificate", hint: "Up to ₹2.00 Lakh (Post-Matric) or ₹2.50 Lakh (MCM / SVMCM)" },
-      { label: "Student's Active Bank Passbook & Fee Receipt", hint: "Account must be active and IFSC verified" }
+      { label: "Minority Declaration & WB Domicile Proof", hint: "Portal declaration plus address/ID proof" },
+      { label: "Previous Year Exam Mark Sheet", hint: "Meets the sub-scheme percentage requirement" },
+      { label: "Annual Family Income Certificate", hint: "Matches the selected Pre-Matric, Post-Matric, or MCM tier" },
+      { label: "Active Bank Passbook & Fee Receipt", hint: "Verified IFSC and account details" }
     ],
     steps: [
-      "Visit nspwb.wbmdfc.org (do not apply on svmcm.wbhed.gov.in if applying under Minority SVMCM).",
-      "Select 'New Registration', choose your institute's district, and pick your eligible scheme (Post-Matric, MCM, or SVMCM).",
-      "Fill in academic, family income, and bank details, then lock the form.",
-      "Print the filled form and submit it along with a copy of your bank passbook and mark sheet to your institution for verification."
+      "Visit nspwb.wbmdfc.org and verify which sub-scheme matches your course.",
+      "Complete New Registration for your institute's district and lock the form.",
+      "Submit the printed application and required copies to your institution for verification."
     ]
   },
 
   kanyashree: {
     id: "kanyashree",
+    schemeType: "state",
     region: "West Bengal",
     portal: "wbkanyashree.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "Kanyashree Prakalpa (K1, K2 & K3 — WB Girl Students)",
     summary:
-      "Conditional cash transfer for unmarried West Bengal girl students: ₹1,000/year (K1, ages 13–18), ₹25,000 one-time grant at age 18 (K2), and ₹2,000–₹2,500/month in Postgraduate courses (K3, 45%+ in Graduation).",
+      "Conditional support scheme for eligible West Bengal girl students across school and higher-education stages (K1, K2, and K3). Confirm age, marital status, and K3 routing rules officially.",
     documents: [
-      { label: "Birth Certificate", hint: "Mandatory proof of age (13–18 for K1, 18–19 for K2)" },
-      { label: "Unmarried Status Declaration", hint: "Signed by parent/guardian (or self for K2/K3)" },
-      { label: "Bank Passbook in the Girl Student's Single Name", hint: "Joint accounts are not accepted for K1/K2" },
-      { label: "Enrollment Certificate from Head of Institution", hint: "And Graduation mark sheet (45%+) if applying for K3" }
+      { label: "Birth Certificate", hint: "Age proof for the applicable Kanyashree tier" },
+      { label: "Eligibility / Unmarried Declaration", hint: "As required by the specific tier" },
+      { label: "Bank Passbook in Student's Name", hint: "Follow single-account rules for K1/K2" },
+      { label: "Head of Institution Enrollment Proof", hint: "Plus qualifying mark sheet where K3 applies" }
     ],
     steps: [
-      "For K1 & K2: Collect the color-coded application form directly from your school or college nodal teacher.",
-      "Attach copies of your birth certificate, bank passbook, and photo, and submit back to the institution for portal upload.",
-      "For K3 (PG students): Apply online through the integrated Kanyashree K3 module on svmcm.wbhed.gov.in."
+      "Check with your institution's nodal teacher for K1/K2 form and upload workflows.",
+      "Attach birth, identity, and bank documents for institutional verification.",
+      "For K3, follow the current higher-education portal instructions."
     ]
   },
 
   nabanna: {
     id: "nabanna",
+    schemeType: "state",
     region: "West Bengal",
     portal: "cmrf.wb.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "Nabanna Scholarship (WB Chief Minister's Relief Fund)",
     summary:
-      "Financial assistance from the West Bengal Chief Minister's Relief Fund for permanent WB residents scoring 50%–59.9% in HS/UG (who miss the 60% SVMCM cutoff) with annual family income not exceeding ₹1.20 lakh.",
+      "Discretionary relief assistance for eligible West Bengal residents facing financial hardship. Confirm current marks band, income ceiling, and submission channel before applying.",
     documents: [
-      { label: "Self-Attested Mark Sheets of Last Qualifying Exam", hint: "50% to 59.9% aggregate" },
-      { label: "Annual Family Income Certificate (up to ₹1.20 Lakh)", hint: "Issued by DM, SDO, or BDO (Group-A officer)" },
-      { label: "Recommendation Letter from Local MLA or MP", hint: "Certifying financial need and family income" },
-      { label: "Head of Institution Certificate & Self-Declaration", hint: "Confirming current course and non-receipt of other state scholarships" },
-      { label: "Bank Passbook Copy & Aadhaar / Domicile Proof", hint: "Active savings account in student's name" }
+      { label: "Self-Attested Mark Sheets of Last Qualifying Exam", hint: "Latest academic record" },
+      { label: "Annual Family Income Certificate", hint: "Issued by competent authority as notified" },
+      { label: "Recommendation / Endorsement Letter", hint: "Per current CMRF guidelines" },
+      { label: "Head of Institution Certificate & Non-Duplication Declaration", hint: "Confirms current enrollment" },
+      { label: "Bank Passbook Copy & Domicile Proof", hint: "Active student account" }
     ],
     steps: [
-      "Visit cmrf.wb.gov.in to apply online or download the Nabanna application format.",
-      "Obtain the income certificate from your BDO/SDO and recommendation signature from your local MLA/MP.",
-      "Get your current admission and non-scholarship declaration attested by your Principal/Head of Institution.",
-      "Upload documents online at cmrf.wb.gov.in (or submit the physical docket at Nabanna, Howrah / Uttarkanya, Siliguri)."
+      "Check cmrf.wb.gov.in for the active application format and instructions.",
+      "Gather income proof, institutional endorsement, and required declarations.",
+      "Submit online or through the designated office channel before the cutoff."
     ]
   },
 
   jbnsts: {
     id: "jbnsts",
+    schemeType: "state",
     region: "West Bengal",
     portal: "jbnsts.ac.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
-    title: "JBNSTS Senior & Junior Talent Search (WB Science/Engg/Medical)",
+    title: "JBNSTS Talent Search (WB Science, Engineering & Medicine)",
     summary:
-      "Jagadis Bose National Science Talent Search merit scholarship for WB students enrolled in 1st-year B.Sc (Hons), B.E./B.Tech, or MBBS after scoring 75%+ in Class 12. Offers ₹4,000/month plus ₹5,000/year book grant.",
+      "Talent search scholarship and mentorship program for eligible students pursuing science, engineering, or medicine in West Bengal. Confirm current stream, test, and interview rules on jbnsts.ac.in.",
     documents: [
-      { label: "Class 10 & Class 12 Board Mark Sheets", hint: "Minimum 75% aggregate in Class 12" },
-      { label: "Proof of 1st-Year Admission in WB Institution", hint: "Fee receipt / college ID in Basic Science, Engineering, or Medicine" },
-      { label: "Passport Photo, Signature & Bank Passbook Copy", hint: "For DBT stipend disbursement" }
+      { label: "Class 10 & Class 12 Board Mark Sheets", hint: "Academic eligibility proof" },
+      { label: "Proof of Admission in Eligible Stream", hint: "Fee receipt or institutional ID" },
+      { label: "Photograph, Signature & Bank Passbook Copy", hint: "For registration and disbursement" }
     ],
     steps: [
-      "Register online at jbnsts.ac.in under Senior Talent Search (or Bigyani Kanya Medha Britti for girls).",
-      "Upload scanned mark sheets and current college admission proof, and pay the application fee.",
-      "Appear for the written aptitude test followed by the scientific interview round."
+      "Register on jbnsts.ac.in under the matching programme.",
+      "Upload required academic and admission documents and complete registration.",
+      "Complete the selection stages (written test / interview as announced)."
     ]
   },
 
-  // --- ALL-INDIA (CENTRAL) SCHEMES ---
   nsp_csss: {
     id: "nsp_csss",
+    schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
     image: "images/india-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
-    title: "PM-USP Central Sector Scheme (CSSS) — National Scholarship Portal",
+    title: "PM-USP Central Sector Scheme (CSSS) — NSP",
     summary:
-      "Central merit-cum-means scholarship for students above the 80th percentile in Class 12 enrolled in regular UG/PG/Engineering courses with family income up to ₹4.50 lakh/year. Pays ₹12,000/year (first 3 years) and ₹20,000/year (4th/5th year).",
+      "Central merit-cum-means scheme on the National Scholarship Portal for eligible undergraduate and postgraduate students. Verify percentile cutoffs, income limits, and OTR steps on scholarships.gov.in.",
     documents: [
-      { label: "14-Digit NSP One-Time Registration (OTR) ID", hint: "Mandatory via Aadhaar / EID face authentication on NSP OTR app" },
-      { label: "Class 12 Board Mark Sheet & Roll Number", hint: "Must be above 80th percentile of respective board" },
-      { label: "Annual Family Income Certificate (up to ₹4.50 Lakh)", hint: "Issued by Tehsildar / District Magistrate / competent state authority" },
-      { label: "Aadhaar-Seeded Bank Account Details", hint: "DBT runs through PFMS via Aadhaar mapper" },
-      { label: "Current Year Bonafide & Fee Receipt", hint: "Verified by Institute Nodal Officer" }
+      { label: "NSP One-Time Registration (OTR) ID", hint: "Generated via NSP OTR workflow" },
+      { label: "Class 12 Board Mark Sheet & Roll Number", hint: "Board percentile verification" },
+      { label: "Annual Family Income Certificate", hint: "Issued by competent authority" },
+      { label: "Aadhaar-Seeded Bank Account Details", hint: "For DBT disbursement" },
+      { label: "Current Year Bonafide & Fee Receipt", hint: "For institute verification" }
     ],
     steps: [
-      "Download the NSP OTR app and generate your permanent 14-digit One-Time Registration (OTR) number using Aadhaar.",
-      "Log in at scholarships.gov.in with your OTR ID and select 'PM-USP Central Sector Scheme of Scholarship for College and University Students'.",
-      "Enter Class 12 board roll number, institution details, and income certificate number.",
-      "Submit the form and notify your college's NSP Nodal Officer for Level-1 biometric/online verification."
+      "Complete One-Time Registration (OTR) on the National Scholarship Portal.",
+      "Sign in at scholarships.gov.in and select the CSSS application form.",
+      "Enter academic, income, and institution details, then submit.",
+      "Coordinate with your institute nodal officer for verification."
     ]
   },
 
   pm_yasasvi: {
     id: "pm_yasasvi",
+    schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
     image: "images/india-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
     title: "PM YASASVI Top Class Education Scheme (OBC, EBC & DNT)",
     summary:
-      "Central scheme on NSP for OBC, EBC, and DNT students admitted to notified Top Class institutions with family income up to ₹2.50 lakh/year. Covers full tuition up to ₹2.00 lakh/year, ₹3,000/month living expenses, and a one-time ₹45,000 laptop grant.",
+      "Central scheme for eligible OBC, EBC, and DNT students admitted to notified institutions. Confirm current scheme scope, income threshold, and institute eligibility on NSP.",
     documents: [
-      { label: "NSP OTR ID & Valid OBC / EBC / DNT Certificate", hint: "Issued by competent district authority" },
-      { label: "Annual Family Income Certificate (up to ₹2.50 Lakh)", hint: "Combined parental income from all sources" },
-      { label: "Admission Proof in Notified Top-Class Institute", hint: "1st-year admission letter and fee structure" },
-      { label: "Last Qualifying Exam Mark Sheet & NPCI-Seeded Bank Account", hint: "In student's sole name" }
+      { label: "NSP OTR ID & Category Certificate", hint: "Valid OBC / EBC / DNT certificate" },
+      { label: "Annual Family Income Certificate", hint: "Issued by competent authority" },
+      { label: "Admission Proof in Notified Institute", hint: "Enrollment and fee details" },
+      { label: "Last Qualifying Mark Sheet & Bank Account", hint: "DBT-ready student account" }
     ],
     steps: [
-      "Complete One-Time Registration (OTR) at scholarships.gov.in.",
-      "Apply under the Ministry of Social Justice & Empowerment -> PM YASASVI Top Class College Education scheme.",
-      "Upload caste, income, and fee receipts, then submit for institute verification."
+      "Complete OTR on scholarships.gov.in.",
+      "Apply under the notified PM YASASVI scheme.",
+      "Upload required proofs and complete institute verification."
     ]
   },
 
   aicte_pragati: {
     id: "aicte_pragati",
+    schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
     image: "images/india-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
-    title: "AICTE Pragati & Saksham Scholarships (Technical Degree / Diploma)",
+    title: "AICTE Pragati & Saksham Scholarships (Technical Courses)",
     summary:
-      "AICTE scholarships on NSP for girl students (Pragati) and students with 40%+ benchmark disability (Saksham) in 1st-year or 2nd-year lateral entry AICTE-approved Degree/Diploma courses (income up to ₹8.00 lakh/year). Grants ₹50,000/year lump sum.",
+      "Technical education support schemes for eligible women (Pragati) and persons with benchmark disabilities (Saksham) in approved institutions. Verify current eligibility and caps on NSP/AICTE notices.",
     documents: [
-      { label: "NSP OTR ID & Class 10 / 12 / Diploma Mark Sheets", hint: "Merit list is prepared on qualifying exam percentage" },
-      { label: "AICTE-Approved Institute Admission Letter", hint: "1st year or 2nd year lateral entry" },
-      { label: "Annual Family Income Certificate (up to ₹8.00 Lakh)", hint: "Issued by State/UT competent authority" },
-      { label: "UDID Card / Disability Certificate (For Saksham only)", hint: "Minimum 40% benchmark disability" },
-      { label: "Aadhaar-Seeded Bank Passbook & Tuition Fee Receipt", hint: "Max two girls per family eligible for Pragati" }
+      { label: "NSP OTR ID & Qualifying Mark Sheets", hint: "Class 10 / 12 / Diploma records" },
+      { label: "Approved Institute Admission Letter", hint: "Degree or Diploma enrollment proof" },
+      { label: "Annual Family Income Certificate", hint: "Issued by competent authority" },
+      { label: "Disability Certificate (Saksham only)", hint: "Benchmark disability proof where applicable" },
+      { label: "Bank Passbook & Fee Receipt", hint: "Verified account details" }
     ],
     steps: [
       "Generate your OTR ID on scholarships.gov.in.",
-      "Select 'AICTE - Pragati Scholarship Scheme for Girl Students' (or 'Saksham' for PwD candidates) under Central Schemes.",
-      "Upload scanned copies of mark sheets, income certificate, and admission proof.",
-      "Get your application verified by your college's AICTE/NSP Nodal Officer before the deadline."
+      "Choose Pragati or Saksham as applicable under central schemes.",
+      "Upload documents and complete nodal officer verification before the deadline."
     ]
   },
 
   nsp_sc_st: {
     id: "nsp_sc_st",
+    schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
     image: "images/india-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
     title: "Top Class Education Scholarship for SC & ST Students (Central)",
     summary:
-      "Central NSP scheme for SC (income up to ₹8.00 lakh) and ST (income up to ₹6.00 lakh) students admitted to notified premier institutes (IITs, NITs, IIITs, Central Universities, etc.). Covers full tuition fees, ₹3,000/month stipend, books, and a ₹45,000 computer allowance.",
+      "Central support for eligible SC and ST students admitted to notified premier institutions. Confirm active scheme rules, income limits, and verification steps on NSP.",
     documents: [
-      { label: "NSP OTR ID & SC / ST Caste Certificate", hint: "Valid certificate issued by competent authority" },
-      { label: "Family Income Certificate", hint: "Up to ₹8.00 Lakh (SC) or ₹6.00 Lakh (ST)" },
-      { label: "Admission Proof in Notified Premier Institution", hint: "1st-year full-time course admission receipt" },
-      { label: "Class 12 / Last Qualifying Mark Sheet & NPCI Bank Account", hint: "For PFMS Direct Benefit Transfer" }
+      { label: "NSP OTR ID & SC / ST Certificate", hint: "Valid category certificate" },
+      { label: "Family Income Certificate", hint: "Issued by competent authority" },
+      { label: "Admission Proof in Notified Institute", hint: "Enrollment and fee receipt" },
+      { label: "Qualifying Mark Sheet & Bank Account", hint: "For DBT disbursement" }
     ],
     steps: [
-      "Register on NSP OTR (scholarships.gov.in) using Aadhaar face authentication.",
-      "Select 'Top Class Education Scheme for SC Students' or 'National Fellowship and Scholarship for Higher Education of ST Students'.",
-      "Upload caste, income, and fee documents, submit online, and complete biometric authentication at your institute."
+      "Register via OTR on scholarships.gov.in.",
+      "Select the applicable SC or ST scheme.",
+      "Submit documents and complete institute/biometric verification."
     ]
   }
 };
 
-// ================= QUERY MATCHER (SWAP WITH /api/checklist LATER) =================
+function hasWord(text, word) {
+  return new RegExp(`\\b${word}\\b`, "i").test(text);
+}
+
 function generateChecklistFromQuery(query) {
   const q = String(query || "").toLowerCase();
 
-  // West Bengal matches
-  if (q.includes("oasis") || (q.includes("west bengal") && (q.includes("sc") || q.includes("st") || q.includes("obc")))) {
-    return SCHOLARSHIP_DB.oasis;
-  }
-  if (q.includes("aikyashree") || q.includes("wbmdfc") || (q.includes("west bengal") && q.includes("minority"))) {
-    return SCHOLARSHIP_DB.aikyashree;
-  }
-  if (q.includes("kanyashree") || q.includes("k1") || q.includes("k2") || q.includes("k3")) {
+  // Specific scheme names first (prevents "wb" / "west bengal" from hijacking central queries)
+  if (q.includes("oasis")) return SCHOLARSHIP_DB.oasis;
+  if (q.includes("aikyashree") || q.includes("wbmdfc")) return SCHOLARSHIP_DB.aikyashree;
+  if (q.includes("kanyashree") || hasWord(q, "k1") || hasWord(q, "k2") || hasWord(q, "k3")) {
     return SCHOLARSHIP_DB.kanyashree;
   }
-  if (q.includes("nabanna") || q.includes("cmrf") || q.includes("chief minister relief")) {
-    return SCHOLARSHIP_DB.nabanna;
-  }
-  if (q.includes("jbnsts") || q.includes("jagadis bose") || q.includes("bigyani kanya")) {
-    return SCHOLARSHIP_DB.jbnsts;
-  }
-  if (q.includes("svmcm") || q.includes("vivekananda") || q.includes("bikash bhavan") || q.includes("west bengal") || q.includes("wb")) {
+  if (q.includes("nabanna") || q.includes("cmrf")) return SCHOLARSHIP_DB.nabanna;
+  if (q.includes("jbnsts") || q.includes("jagadis bose")) return SCHOLARSHIP_DB.jbnsts;
+  if (q.includes("svmcm") || q.includes("bikash bhavan") || q.includes("vivekananda")) {
     return SCHOLARSHIP_DB.svmcm;
   }
-
-  // All-India (Central) matches
-  if (q.includes("yasasvi") || q.includes("ebc") || q.includes("dnt")) {
+  if (q.includes("yasasvi") || hasWord(q, "ebc") || hasWord(q, "dnt")) {
     return SCHOLARSHIP_DB.pm_yasasvi;
   }
-  if (q.includes("pragati") || q.includes("saksham") || q.includes("aicte") || q.includes("disability") || q.includes("girl")) {
+  if (q.includes("pragati") || q.includes("saksham") || q.includes("aicte")) {
     return SCHOLARSHIP_DB.aicte_pragati;
   }
-  if (q.includes("top class") || q.includes("sc") || q.includes("st")) {
+  if (q.includes("csss") || q.includes("central sector")) return SCHOLARSHIP_DB.nsp_csss;
+
+  // Category + region fallbacks using word boundaries
+  const isWB = q.includes("west bengal") || hasWord(q, "wb");
+  if (isWB && (hasWord(q, "sc") || hasWord(q, "st") || hasWord(q, "obc"))) {
+    return SCHOLARSHIP_DB.oasis;
+  }
+  if (isWB && q.includes("minority")) return SCHOLARSHIP_DB.aikyashree;
+  if (isWB) return SCHOLARSHIP_DB.svmcm;
+
+  if (hasWord(q, "sc") || hasWord(q, "st") || q.includes("top class")) {
     return SCHOLARSHIP_DB.nsp_sc_st;
   }
 
