@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaani Saathi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Vaani Saathi <span lang="hi">वाणी साथी</span></h1>
+  <p class="warn">Demo with sample data. These are not real scholarships.</p>
+
+  <label for="lang">Language / भाषा</label>
+  <select id="lang">
+    <option value="en-IN">English</option>
+    <option value="hi-IN">हिन्दी</option>
+  </select>
+
+  <form id="form">
+    <label for="q">Your question / आपका सवाल</label>
+    <input id="q" autocomplete="off" placeholder="I am a girl in college, which scholarship?">
+    <div class="row">
+      <button type="button" id="mic">🎤 Speak</button>
+      <button type="submit">Get checklist</button>
+    </div>
+  </form>
+  <p class="note">Voice input may send audio to your browser's speech service. Do not say Aadhaar or bank details.</p>
+  <p id="status" role="status"></p>
+
+  <section id="result" hidden>
+    <h2 id="name"></h2>
+    <p id="who"></p>
+    <ul id="list"></ul>
+    <div class="row">
+      <button type="button" id="read">🔊 Read aloud</button>
+      <button type="button" id="stop">Stop</button>
+    </div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
