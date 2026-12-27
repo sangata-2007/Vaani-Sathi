@@ -40,7 +40,11 @@ function getSavedStore() {
 }
 
 function setSavedStore(store) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch {
+    // Storage blocked or full: keep the page working without saving
+  }
   updateSavedCount();
 }
 
@@ -77,6 +81,7 @@ function renderChecklist(scheme, autoSpeak = false) {
     resultBanner.src = scheme.image || (isWB ? "images/wb-campus.jpg" : "images/india-campus.jpg");
     resultBanner.alt = `${scheme.region} scholarship campus banner`;
     resultBanner.onerror = () => {
+      resultBanner.onerror = null;
       resultBanner.src = scheme.fallbackImage || "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80";
     };
   }
@@ -174,7 +179,7 @@ function renderSchemeCards(selectedRegion = "all") {
     btn.type = "button";
     btn.className = "scheme-card-btn";
     btn.innerHTML = `
-      <img class="scheme-thumb" src="${thumbSrc}" alt="${scheme.region} campus" onerror="this.src='${fallbackSrc}'" />
+      <img class="scheme-thumb" src="${thumbSrc}" alt="${scheme.region} campus" onerror="this.onerror=null;this.src='${fallbackSrc}'" />
       <div class="scheme-card-body">
         <span class="badge ${isWB ? "wb" : ""}">${scheme.region}</span>
         <span class="scheme-name">${scheme.title}</span>
@@ -219,7 +224,7 @@ submitBtn?.addEventListener("click", () => {
 });
 
 queryInput?.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
     e.preventDefault();
     submitBtn.click();
   }
@@ -229,6 +234,8 @@ queryInput?.addEventListener("keydown", (e) => {
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 let isRecording = false;
+let heardText = "";
+let voiceFailed = false;
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
@@ -237,6 +244,8 @@ if (SpeechRecognition) {
 
   recognition.onstart = () => {
     isRecording = true;
+    heardText = "";
+    voiceFailed = false;
     micBtn.classList.add("recording");
     micBtn.textContent = "🛑";
     equalizer.classList.add("active");
@@ -244,9 +253,10 @@ if (SpeechRecognition) {
   };
 
   recognition.onresult = (event) => {
-    queryInput.value = Array.from(event.results)
+    heardText = Array.from(event.results)
       .map((res) => res[0].transcript)
       .join("");
+    queryInput.value = heardText;
   };
 
   recognition.onend = () => {
@@ -254,9 +264,10 @@ if (SpeechRecognition) {
     micBtn.classList.remove("recording");
     micBtn.textContent = "🎙️";
     equalizer.classList.remove("active");
+    if (voiceFailed) return; // leave the error message on screen
     micStatus.textContent = "Tap the microphone to speak your question";
 
-    const spoken = queryInput.value.trim();
+    const spoken = heardText.trim();
     if (spoken) {
       const matched = generateChecklistFromQuery(spoken);
       renderChecklist(matched, true);
@@ -266,6 +277,7 @@ if (SpeechRecognition) {
 
   recognition.onerror = (event) => {
     isRecording = false;
+    voiceFailed = true;
     micBtn.classList.remove("recording");
     micBtn.textContent = "🎙️";
     equalizer.classList.remove("active");
@@ -358,6 +370,9 @@ function closeDrawer() {
 openDrawerBtn?.addEventListener("click", openDrawer);
 closeDrawerBtn?.addEventListener("click", closeDrawer);
 drawerBackdrop?.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !savedDrawer.classList.contains("hidden")) closeDrawer();
+});
 
 // ================= INITIALIZE =================
 renderSchemeCards("all");
