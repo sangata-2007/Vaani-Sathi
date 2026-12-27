@@ -5,9 +5,11 @@
 const SCHOLARSHIP_DB = {
   svmcm: {
     id: "svmcm",
+    summaryHi: "पश्चिम बंगाल के मूल निवासी विद्यार्थियों के लिए मेरिट-सह-आय छात्रवृत्ति, जो निर्धारित अंक और पारिवारिक आय की शर्तें पूरी करने पर सीधे बैंक खाते में मिलती है। वर्तमान कटऑफ़ और नवीनीकरण के नियम आधिकारिक पोर्टल पर जाँचें।",
+    summaryBn: "পশ্চিমবঙ্গের স্থায়ী বাসিন্দা ছাত্রছাত্রীদের জন্য মেধা ও আয়-ভিত্তিক বৃত্তি। নির্ধারিত নম্বর ও পারিবারিক আয়ের শর্ত পূরণ করলে টাকা সরাসরি ব্যাঙ্ক অ্যাকাউন্টে আসে। বর্তমান কাটঅফ ও নবীকরণের নিয়ম সরকারি পোর্টালে যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
-    portal: "svmcm.wbhed.gov.in",
+    portal: "svmcm.wb.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "Swami Vivekananda Merit-cum-Means (SVMCM / Bikash Bhavan)",
@@ -22,7 +24,7 @@ const SCHOLARSHIP_DB = {
       { label: "Active Bank Passbook Front Page", hint: "Student account with IFSC and Aadhaar seeding" }
     ],
     steps: [
-      "Open svmcm.wbhed.gov.in and complete Fresh Registration under the matching Directorate.",
+      "Open svmcm.wb.gov.in and complete Fresh Registration under the matching Directorate.",
       "Save your generated Applicant ID and fill in personal, academic, and bank details.",
       "Upload scanned PDF documents within the portal's size and format limits.",
       "Submit the application and download the confirmation slip.",
@@ -32,9 +34,11 @@ const SCHOLARSHIP_DB = {
 
   oasis: {
     id: "oasis",
+    summaryHi: "पश्चिम बंगाल के एससी, एसटी और ओबीसी विद्यार्थियों के लिए पोस्ट-मैट्रिक सहायता, जो राज्य के आय और सत्यापन नियमों पर निर्भर है। आवेदन से पहले मौजूदा पोर्टल और शुल्क वापसी की शर्तें जाँचें।",
+    summaryBn: "পশ্চিমবঙ্গের এসসি, এসটি ও ওবিসি ছাত্রছাত্রীদের জন্য পোস্ট-ম্যাট্রিক সহায়তা, যা রাজ্যের আয় ও যাচাইয়ের নিয়মের উপর নির্ভর করে। আবেদনের আগে বর্তমান পোর্টাল ও ফি ফেরতের শর্ত যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
-    portal: "oasis.gov.in",
+    portal: "oasis.wb.gov.in",
     image: "images/wb-campus.jpg",
     fallbackImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80",
     title: "OASIS Post-Matric Scholarship (WB SC, ST & OBC)",
@@ -48,7 +52,7 @@ const SCHOLARSHIP_DB = {
       { label: "Domicile / Residential Proof", hint: "West Bengal address proof" }
     ],
     steps: [
-      "Open oasis.gov.in and start Student Registration for your institution's district.",
+      "Open oasis.wb.gov.in and start Student Registration for your institution's district.",
       "Verify certificate and Aadhaar details to obtain login credentials.",
       "Complete academic and bank details, then lock the application.",
       "Submit the printout and supporting copies to your institution within the stated window."
@@ -57,6 +61,8 @@ const SCHOLARSHIP_DB = {
 
   aikyashree: {
     id: "aikyashree",
+    summaryHi: "पश्चिम बंगाल के पात्र अल्पसंख्यक विद्यार्थियों के लिए WBMDFC द्वारा चलाई जाने वाली छात्रवृत्ति योजनाएँ। पात्रता और आय सीमा पोर्टल पर जाँचें।",
+    summaryBn: "পশ্চিমবঙ্গের যোগ্য সংখ্যালঘু ছাত্রছাত্রীদের জন্য WBMDFC পরিচালিত বৃত্তি প্রকল্প। যোগ্যতা ও আয়সীমা পোর্টালে যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
     portal: "nspwb.wbmdfc.org",
@@ -80,6 +86,8 @@ const SCHOLARSHIP_DB = {
 
   kanyashree: {
     id: "kanyashree",
+    summaryHi: "पश्चिम बंगाल की पात्र छात्राओं के लिए स्कूल और उच्च शिक्षा स्तर (K1, K2, K3) की सशर्त सहायता योजना। आयु, वैवाहिक स्थिति और K3 के नियम आधिकारिक रूप से जाँचें।",
+    summaryBn: "পশ্চিমবঙ্গের যোগ্য ছাত্রীদের জন্য স্কুল ও উচ্চশিক্ষা স্তরের (K1, K2, K3) শর্তসাপেক্ষ সহায়তা প্রকল্প। বয়স, বৈবাহিক অবস্থা ও K3-এর নিয়ম সরকারিভাবে যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
     portal: "wbkanyashree.gov.in",
@@ -103,6 +111,8 @@ const SCHOLARSHIP_DB = {
 
   nabanna: {
     id: "nabanna",
+    summaryHi: "आर्थिक कठिनाई झेल रहे पश्चिम बंगाल के पात्र निवासियों के लिए विवेकाधीन राहत सहायता। आवेदन से पहले अंक सीमा, आय सीमा और जमा करने का तरीका जाँचें।",
+    summaryBn: "আর্থিক সমস্যায় থাকা পশ্চিমবঙ্গের যোগ্য বাসিন্দাদের জন্য বিবেচনাধীন ত্রাণ সহায়তা। আবেদনের আগে নম্বরের সীমা, আয়ের ঊর্ধ্বসীমা ও জমা দেওয়ার পদ্ধতি যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
     portal: "cmrf.wb.gov.in",
@@ -127,6 +137,8 @@ const SCHOLARSHIP_DB = {
 
   jbnsts: {
     id: "jbnsts",
+    summaryHi: "पश्चिम बंगाल में विज्ञान, इंजीनियरिंग या चिकित्सा पढ़ रहे पात्र विद्यार्थियों के लिए प्रतिभा खोज छात्रवृत्ति और मार्गदर्शन कार्यक्रम। स्ट्रीम, परीक्षा और साक्षात्कार के नियम jbnsts.ac.in पर जाँचें।",
+    summaryBn: "পশ্চিমবঙ্গে বিজ্ঞান, ইঞ্জিনিয়ারিং বা চিকিৎসাবিদ্যা পড়া যোগ্য ছাত্রছাত্রীদের জন্য মেধা অন্বেষণ বৃত্তি ও মেন্টরশিপ। স্ট্রিম, পরীক্ষা ও ইন্টারভিউয়ের নিয়ম jbnsts.ac.in-এ যাচাই করুন।",
     schemeType: "state",
     region: "West Bengal",
     portal: "jbnsts.ac.in",
@@ -149,6 +161,8 @@ const SCHOLARSHIP_DB = {
 
   nsp_csss: {
     id: "nsp_csss",
+    summaryHi: "स्नातक और स्नातकोत्तर के पात्र विद्यार्थियों के लिए राष्ट्रीय छात्रवृत्ति पोर्टल पर केंद्रीय मेरिट-सह-आय योजना। कटऑफ़, आय सीमा और OTR के चरण scholarships.gov.in पर जाँचें।",
+    summaryBn: "স্নাতক ও স্নাতকোত্তর স্তরের যোগ্য ছাত্রছাত্রীদের জন্য ন্যাশনাল স্কলারশিপ পোর্টালে কেন্দ্রীয় মেধা ও আয়-ভিত্তিক প্রকল্প। কাটঅফ, আয়সীমা ও OTR-এর ধাপ scholarships.gov.in-এ যাচাই করুন।",
     schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
@@ -174,6 +188,8 @@ const SCHOLARSHIP_DB = {
 
   pm_yasasvi: {
     id: "pm_yasasvi",
+    summaryHi: "अधिसूचित संस्थानों में प्रवेश पाने वाले पात्र ओबीसी, ईबीसी और डीएनटी विद्यार्थियों के लिए केंद्रीय योजना। योजना का दायरा, आय सीमा और संस्थान की पात्रता NSP पर जाँचें।",
+    summaryBn: "বিজ্ঞাপিত প্রতিষ্ঠানে ভর্তি হওয়া যোগ্য ওবিসি, ইবিসি ও ডিএনটি ছাত্রছাত্রীদের জন্য কেন্দ্রীয় প্রকল্প। প্রকল্পের পরিধি, আয়সীমা ও প্রতিষ্ঠানের যোগ্যতা NSP-তে যাচাই করুন।",
     schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
@@ -197,6 +213,8 @@ const SCHOLARSHIP_DB = {
 
   aicte_pragati: {
     id: "aicte_pragati",
+    summaryHi: "स्वीकृत संस्थानों में पात्र छात्राओं (प्रगति) और बेंचमार्क दिव्यांग विद्यार्थियों (सक्षम) के लिए तकनीकी शिक्षा सहायता योजनाएँ। पात्रता और सीमाएँ NSP या AICTE की सूचनाओं में जाँचें।",
+    summaryBn: "অনুমোদিত প্রতিষ্ঠানের যোগ্য ছাত্রী (প্রগতি) ও বেঞ্চমার্ক প্রতিবন্ধী ছাত্রছাত্রীদের (সক্ষম) জন্য কারিগরি শিক্ষা সহায়তা প্রকল্প। যোগ্যতা ও সীমা NSP বা AICTE-র বিজ্ঞপ্তিতে যাচাই করুন।",
     schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
@@ -221,6 +239,8 @@ const SCHOLARSHIP_DB = {
 
   nsp_sc_st: {
     id: "nsp_sc_st",
+    summaryHi: "अधिसूचित प्रमुख संस्थानों में प्रवेश पाने वाले पात्र एससी और एसटी विद्यार्थियों के लिए केंद्रीय सहायता। मौजूदा नियम, आय सीमा और सत्यापन के चरण NSP पर जाँचें।",
+    summaryBn: "বিজ্ঞাপিত শীর্ষ প্রতিষ্ঠানে ভর্তি হওয়া যোগ্য এসসি ও এসটি ছাত্রছাত্রীদের জন্য কেন্দ্রীয় সহায়তা। বর্তমান নিয়ম, আয়সীমা ও যাচাইয়ের ধাপ NSP-তে যাচাই করুন।",
     schemeType: "central",
     region: "All India (Central)",
     portal: "scholarships.gov.in",
@@ -247,39 +267,47 @@ function hasWord(text, word) {
   return new RegExp(`\\b${word}\\b`, "i").test(text);
 }
 
+// Speech recognition returns Hindi and Bengali in their own scripts
+function hasAny(text, words) {
+  return words.some((word) => text.includes(word.normalize("NFC")));
+}
+
+// Returns a scheme, or null when the query does not look like a scholarship question
 function generateChecklistFromQuery(query) {
-  const q = String(query || "").toLowerCase();
+  const q = String(query || "").normalize("NFC").toLowerCase();
+  const db = SCHOLARSHIP_DB;
 
   // Specific scheme names first (prevents "wb" / "west bengal" from hijacking central queries)
-  if (q.includes("oasis")) return SCHOLARSHIP_DB.oasis;
-  if (q.includes("aikyashree") || q.includes("wbmdfc")) return SCHOLARSHIP_DB.aikyashree;
-  if (q.includes("kanyashree") || hasWord(q, "k1") || hasWord(q, "k2") || hasWord(q, "k3")) {
-    return SCHOLARSHIP_DB.kanyashree;
+  if (hasAny(q, ["oasis", "ओएसिस", "ओएसिस", "ওয়েসিস", "ওএসিস"])) return db.oasis;
+  if (hasAny(q, ["aikyashree", "wbmdfc", "ऐक्यश्री", "ঐক্যশ্রী"])) return db.aikyashree;
+  if (hasAny(q, ["kanyashree", "कन्याश्री", "কন্যাশ্রী"]) || ["k1", "k2", "k3"].some((w) => hasWord(q, w))) {
+    return db.kanyashree;
   }
-  if (q.includes("nabanna") || q.includes("cmrf")) return SCHOLARSHIP_DB.nabanna;
-  if (q.includes("jbnsts") || q.includes("jagadis bose")) return SCHOLARSHIP_DB.jbnsts;
-  if (q.includes("svmcm") || q.includes("bikash bhavan") || q.includes("vivekananda")) {
-    return SCHOLARSHIP_DB.svmcm;
+  if (hasAny(q, ["nabanna", "cmrf", "नबान्न", "নবান্ন"])) return db.nabanna;
+  if (hasAny(q, ["jbnsts", "jagadis bose", "जगदीश बोस", "জগদীশ বসু"])) return db.jbnsts;
+  if (hasAny(q, ["svmcm", "bikash bhavan", "vivekananda", "विवेकानंद", "विवेकानन्द", "बिकाश भवन", "विकास भवन", "বিবেকানন্দ", "বিকাশ ভবন"])) {
+    return db.svmcm;
   }
-  if (q.includes("yasasvi") || hasWord(q, "ebc") || hasWord(q, "dnt")) {
-    return SCHOLARSHIP_DB.pm_yasasvi;
+  if (hasAny(q, ["yasasvi", "यशस्वी", "ईबीसी", "যশস্বী", "ইবিসি"]) || hasWord(q, "ebc") || hasWord(q, "dnt")) {
+    return db.pm_yasasvi;
   }
-  if (q.includes("pragati") || q.includes("saksham") || q.includes("aicte")) {
-    return SCHOLARSHIP_DB.aicte_pragati;
-  }
-  if (q.includes("csss") || q.includes("central sector")) return SCHOLARSHIP_DB.nsp_csss;
+  if (hasAny(q, ["pragati", "saksham", "aicte", "प्रगति", "सक्षम", "প্রগতি", "সক্ষম"])) return db.aicte_pragati;
+  if (hasAny(q, ["csss", "central sector", "सेंट्रल सेक्टर", "সেন্ট্রাল সেক্টর"])) return db.nsp_csss;
 
-  // Category + region fallbacks using word boundaries
-  const isWB = q.includes("west bengal") || hasWord(q, "wb");
-  if (isWB && (hasWord(q, "sc") || hasWord(q, "st") || hasWord(q, "obc"))) {
-    return SCHOLARSHIP_DB.oasis;
-  }
-  if (isWB && q.includes("minority")) return SCHOLARSHIP_DB.aikyashree;
-  if (isWB) return SCHOLARSHIP_DB.svmcm;
+  // Category + region fallbacks
+  const isWB = hasWord(q, "wb") ||
+    hasAny(q, ["west bengal", "पश्चिम बंगाल", "वेस्ट बंगाल", "পশ্চিমবঙ্গ", "পশ্চিম বঙ্গ", "পশ্চিম বাংলা", "ওয়েস্ট বেঙ্গল"]);
+  const isScSt = hasWord(q, "sc") || hasWord(q, "st") ||
+    hasAny(q, ["अनुसूचित", "एससी", "एसटी", "তফসিলি", "তপশিলি", "এসসি", "এসটি"]);
+  const isObc = hasWord(q, "obc") || hasAny(q, ["ओबीसी", "ওবিসি"]);
 
-  if (hasWord(q, "sc") || hasWord(q, "st") || q.includes("top class")) {
-    return SCHOLARSHIP_DB.nsp_sc_st;
-  }
+  if (isWB && (isScSt || isObc)) return db.oasis;
+  if (isWB && hasAny(q, ["minority", "अल्पसंख्यक", "সংখ্যালঘু"])) return db.aikyashree;
+  if (isWB) return db.svmcm;
+  if (isScSt || q.includes("top class")) return db.nsp_sc_st;
 
-  return SCHOLARSHIP_DB.nsp_csss;
+  // General scholarship question
+  if (hasAny(q, ["scholarship", "छात्रवृत्ति", "स्कॉलरशिप", "বৃত্তি", "স্কলারশিপ"])) return db.nsp_csss;
+
+  return null;
 }
