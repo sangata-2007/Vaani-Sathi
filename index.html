@@ -7,7 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link id="theme-css" rel="stylesheet" href="style.css" />
+  <script>
+    // Apply the saved theme before the page is drawn
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.getElementById('theme-css').href = 'style-light.css';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -29,6 +37,7 @@
       <button type="button" id="open-drawer-btn" class="saved-toggle-btn">
         Saved Checklists <span id="saved-count" class="count-pill">0</span>
       </button>
+      <button type="button" id="theme-btn" class="saved-toggle-btn" aria-label="Switch between dark and light theme">🌓 Theme</button>
     </div>
   </header>
 
@@ -56,7 +65,7 @@
           </div>
 
           <div class="input-row">
-            <textarea id="query-input" class="query-input" rows="2" placeholder="e.g., What documents do I need for SVMCM Bikash Bhavan scholarship in West Bengal?"></textarea>
+            <textarea id="query-input" aria-label="Your scholarship question" class="query-input" rows="2" placeholder="e.g., What documents do I need for SVMCM Bikash Bhavan scholarship in West Bengal?"></textarea>
             <button type="button" id="submit-btn" class="generate-btn">Build Checklist</button>
           </div>
         </div>
@@ -66,7 +75,7 @@
             id="hero-img"
             src="images/hero-student.jpg"
             alt="Indian college student using voice guidance on campus"
-            onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'"
           />
           <div class="hero-photo-badge">Verified Schemes Across India &amp; WB</div>
         </div>
@@ -156,5 +165,13 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script>
+    document.getElementById('theme-btn').addEventListener('click', function () {
+      var css = document.getElementById('theme-css');
+      var light = css.getAttribute('href') === 'style.css';
+      css.setAttribute('href', light ? 'style-light.css' : 'style.css');
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
